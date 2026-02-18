@@ -50,8 +50,21 @@ export default function Birthday() {
       .to(".idea-5", { scale: 0.2, opacity: 0, duration: 0.7, delay: 2 })
       .fromTo(".idea-6 span", { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.2, duration: 0.8, ease: Expo.easeOut })
       .to(".idea-6 span", { scale: 3, opacity: 0, rotation: -15, stagger: 0.2, duration: 0.8, delay: 1 })
-      .set(".seven", { visibility: "visible" })
-      .fromTo(".balloons img", { opacity: 0, y: 1000 }, { opacity: 1, y: -1000, stagger: 0.2, duration: 2.5 })
+      .set(".seven", { visibility: "visible" }, "<")
+.fromTo(
+  ".balloons img",
+  { opacity: 0, y: 600 },
+  { 
+    opacity: 1, 
+    y: -800,
+    duration: 3,
+    stagger: 0.1,
+    ease: "none",
+    repeat: -1
+  },
+  "<"
+)
+
       .staggerFromTo(".eight svg", 1.5, { visibility: "visible", opacity: 0, scale: 0 }, { opacity: 0.5, scale: 80, repeat: 2, repeatDelay: 0.2 }, 0.3, "-=2")
       .fromTo(".six", { scale: 3.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5 }, "-=1.5")
       .fromTo(".hat", { y: 350, opacity: 0, rotation: -180 }, { y: 0, opacity: 1, rotation: 0, duration: 0.5 })
