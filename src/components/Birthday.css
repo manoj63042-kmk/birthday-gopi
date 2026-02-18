@@ -1,0 +1,232 @@
+/* ===== Global Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: "Work Sans", sans-serif;
+  background-color: #ffffff !important; /* Forces white background */
+  color: #222222 !important;           /* Forces dark text */
+}
+
+/* ===== Main Container ===== */
+.container {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background-color: #ffffff;
+  visibility: hidden; /* GSAP will reveal this */
+}
+
+/* ===== Generic Scene Layout ===== */
+.scene {
+  position: absolute;
+  top: 25vh;
+  left: 0;
+  width: 100%;
+  color: #222222;
+}
+
+/* ===== Greetings (Scene 1 & 2) ===== */
+.one h1 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.two {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #444444;
+}
+
+.three p {
+  font-size: 3rem;
+  color: #222222;
+}
+
+/* ===== Chatbox (Scene 4) ===== */
+.text-box {
+  width: 600px;
+  max-width: 90%;
+  margin: 0 auto;
+  border: 3px solid #666;
+  border-radius: 10px;
+  padding: 20px;
+  background: #ffffff;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hbd-chatbox {
+  text-align: left;
+  font-size: 1.2rem;
+  color: #222222;
+  margin: 0;
+}
+
+/* Typing spans */
+.hbd-chatbox span, 
+.wish-hbd span {
+  visibility: hidden;
+  display: inline-block;
+}
+
+.fake-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background-color: #1ea7fd;
+  color: #ffffff !important; /* Button text MUST be white */
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* ===== Ideas (Scene 5) ===== */
+.five {
+  position: absolute;
+  top: 35vh;
+  width: 100%;
+}
+
+.five p {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  font-size: 2.5rem;
+  color: #222222;
+  font-weight: 400;
+}
+
+.five .cool-block {
+  background-color: #1ea7fd;
+  color: #ffffff !important;
+  padding: 0 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.idea-6 span {
+  font-size: 14rem;
+  font-weight: 900;
+  color: #222222;
+  display: inline-block;
+}
+
+/* ===== Balloons (Scene 7) ===== */
+.seven {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.balloons img {
+  position: absolute;
+  bottom: -250px;
+  width: 120px;
+}
+
+/* ===== Floating Circles (Scene 8) ===== */
+.eight {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* They float behind the text/image */
+  pointer-events: none;
+}
+
+.eight svg {
+  width: 25px;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* Individual colors and positions for the circles */
+.eight svg:nth-child(1) { top: 7vh; left: 5vw; fill: #bd6ecf; }
+.eight svg:nth-child(2) { top: 23vh; left: 35vw; fill: #7dd175; }
+.eight svg:nth-child(3) { top: 33vh; left: 23vw; fill: #349d8b; }
+.eight svg:nth-child(4) { top: 43vh; left: 57vw; fill: #347a9d; }
+.eight svg:nth-child(5) { top: 68vh; left: 7vw; fill: #c66053; }
+.eight svg:nth-child(6) { top: 42vh; left: 77vw; fill: #bfaa40; }
+.eight svg:nth-child(7) { top: 68vh; left: 83vw; fill: #e3bae8; }
+.eight svg:nth-child(8) { top: 86vh; left: 37vw; fill: #8762cb; }
+.eight svg:nth-child(9) { top: 94vh; left: 87vw; fill: #9a90da; }
+
+/* ===== Final Wish (Scene 6) ===== */
+.six {
+  top: 12vh !important;
+}
+
+.bro-img {
+  max-width: 280px;
+  border-radius: 15px;
+  border: 5px solid #f0f0f0;
+}
+
+.hat {
+  position: absolute;
+  width: 80px;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.wish-hbd {
+  font-size: 3.5rem;
+  margin-top: 25px;
+  color: #2b7fa0; /* Hot Pink */
+  text-transform: uppercase;
+}
+
+.wish h5 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: #555555;
+  margin-top: 10px;
+}
+
+/* ===== Mobile Tweaks ===== */
+/* Tablet & Small Laptop Optimization */
+/* Tablet & Medium Screens (768px) */
+@media (max-width: 768px) {
+  .one h1 {
+    font-size: 3rem;
+  }
+  
+  .wish-hbd {
+    font-size: 2.5rem; /* Reduced so it doesn't overflow */
+    line-height: 1.2;
+    margin-top: 15px;
+  }
+
+  .bro-img {
+    max-width: 350px; /* Adjusted from 450 to fit better */
+    width: 70%;
+  }
+
+  .hat {
+    width: 55px;
+    top: -15px;
+  }
+}
+
+/* Mobile Screens (500px) */
+@media (max-width: 500px) {
+  .one h1 { font-size: 2.2rem; }
+  .three p { font-size: 1.6rem; }
+  .idea-6 span { font-size: 5rem; }
+  .wish-hbd { font-size: 1.8rem; }
+  .bro-img { max-width: 220px; }
+  .wish h5 { font-size: 1.1rem; }
+}
